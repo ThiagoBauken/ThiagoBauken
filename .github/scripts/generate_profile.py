@@ -218,6 +218,25 @@ def classify_verdict(score: float) -> str:
     return "NÃO"
 
 
+# Iconic Brazilian peaks sampled in a single Open-Meteo batch for the mardenuvens card
+BR_HIGHLIGHT_PEAKS = (
+    {"name": "Morro da Igreja", "state": "SC", "lat": -28.1167, "lon": -49.5000, "elevation_m": 1822},
+    {"name": "Cambirela", "state": "SC", "lat": -27.6900, "lon": -48.6400, "elevation_m": 880},
+    {"name": "Itaimbezinho", "state": "RS", "lat": -29.1700, "lon": -50.0800, "elevation_m": 1000},
+    {"name": "Pedra do Baú", "state": "SP", "lat": -22.6889, "lon": -45.6589, "elevation_m": 1950},
+    {"name": "Pico da Bandeira", "state": "MG", "lat": -20.4356, "lon": -41.7964, "elevation_m": 2892},
+    {"name": "Pai Inácio", "state": "BA", "lat": -12.4572, "lon": -41.4733, "elevation_m": 1120},
+)
+
+
+@dataclass
+class TopPeakTelemetry:
+    name: str
+    state: str
+    peak_score: float
+    verdict: str
+
+
 @dataclass
 class WeatherTelemetry:
     ok: bool
@@ -379,6 +398,124 @@ def fetch_morro_da_igreja_weather(now_brt: datetime) -> WeatherTelemetry:
         verdict=classify_verdict(peak_24["score"]),
         window_label=window_label,
         sparkline_scores=spark,
+    )
+
+
+def fetch_brazil_top_peak(now_brt: datetime, fallback: WeatherTelemetry) -> TopPeakTelemetry:
+    """Single batched Open-Meteo call across 6 iconic Brazilian peaks for live card badge."""
+    hourly_vars = [
+        "temperature_2m",
+        "dew_point_2m",
+        "relative_humidity_2m",
+        "wind_speed_10m",
+        "cloud_cover_low",
+        "cloud_cover_mid",
+        "cloud_cover_high",
+    ]
+    for hpa in PRESSURE_LEVELS:
+        for base in ("temperature", "relative_humidity", "wind_speed", "geopotential_height"):
+            hourly_vars.append(f"{base}_{hpa}hPa")
+
+    raw_items = None
+    for model in ("ecmwf_ifs025", "best_match"):
+        params = urllib.parse.urlencode(
+            {
+                "latitude": ",".join(str(p["lat"]) for p in BR_HIGHLIGHT_PEAKS),
+                "longitude": ",".join(str(p["lon"]) for p in BR_HIGHLIGHT_PEAKS),
+                "hourly": ",".join(hourly_vars),
+                "timezone": "America/Sao_Paulo",
+                "forecast_days": 2,
+                "wind_speed_unit": "ms",
+                "models": model,
+            }
+        )
+        try:
+            data = http_get_json(f"https://api.open-meteo.com/v1/forecast?{params}", timeout=18)
+            raw_items = data if isinstance(data, list) else [data]
+            break
+        except Exception as exc:
+            print(f"[warn] Open-Meteo batch ({model}) failed: {exc}", file=sys.stderr)
+
+    if not raw_items:
+        return TopPeakTelemetry(
+            name=MOUNTAIN["name"],
+            state=MOUNTAIN["state"],
+            peak_score=fallback.peak_score,
+            verdict=fallback.verdict,
+        )
+
+    now_key = now_brt.strftime("%Y-%m-%dT%H:00")
+    best: TopPeakTelemetry | None = None
+
+    for peak, raw in zip(BR_HIGHLIGHT_PEAKS, raw_items):
+        h = raw.get("hourly") if isinstance(raw, dict) else None
+        if not h:
+            continue
+        times = h.get("time", [])
+
+        def val(key: str, idx: int, default: float = 0.0) -> float:
+            arr = h.get(key)
+            if not arr or idx >= len(arr) or arr[idx] is None:
+                return default
+            return float(arr[idx])
+
+        scored = []
+        for i, ts in enumerate(times):
+            levels = []
+            for hpa in PRESSURE_LEVELS:
+                t_v = h.get(f"temperature_{hpa}hPa", [None] * len(times))[i]
+                rh_v = h.get(f"relative_humidity_{hpa}hPa", [None] * len(times))[i]
+                w_v = h.get(f"wind_speed_{hpa}hPa", [None] * len(times))[i]
+                g_v = h.get(f"geopotential_height_{hpa}hPa", [None] * len(times))[i]
+                if t_v is not None:
+                    levels.append(
+                        {
+                            "hpa": hpa,
+                            "alt": float(g_v) if g_v is not None else pressure_to_alt_m(hpa),
+                            "temp": float(t_v),
+                            "rh": float(rh_v) if rh_v is not None else None,
+                            "wind": float(w_v) if w_v is not None else None,
+                        }
+                    )
+            scored.append(
+                score_soc_hour(
+                    {
+                        "time": ts,
+                        "temp": val("temperature_2m", i, 12.0),
+                        "dew": val("dew_point_2m", i, 10.0),
+                        "rh": val("relative_humidity_2m", i, 80.0),
+                        "wind": val("wind_speed_10m", i, 3.0),
+                        "cloud_low": val("cloud_cover_low", i, 0.0),
+                        "cloud_mid": val("cloud_cover_mid", i, 0.0),
+                        "cloud_high": val("cloud_cover_high", i, 0.0),
+                        "levels": levels,
+                    },
+                    float(peak["elevation_m"]),
+                )
+            )
+        if not scored:
+            continue
+        cur_idx = 0
+        for i, item in enumerate(scored):
+            if item["time"] >= now_key:
+                cur_idx = i
+                break
+        next_24 = scored[cur_idx : cur_idx + 24] or [scored[cur_idx]]
+        peak_score = max(item["score"] for item in next_24)
+        cand = TopPeakTelemetry(
+            name=str(peak["name"]),
+            state=str(peak["state"]),
+            peak_score=peak_score,
+            verdict=classify_verdict(peak_score),
+        )
+        if best is None or cand.peak_score > best.peak_score:
+            best = cand
+
+    return best or TopPeakTelemetry(
+        name=MOUNTAIN["name"],
+        state=MOUNTAIN["state"],
+        peak_score=fallback.peak_score,
+        verdict=fallback.verdict,
     )
 
 
@@ -953,7 +1090,12 @@ def render_project_card_svg(
 """
 
 
-def render_all_project_cards(mode: str, weather: WeatherTelemetry, gh: GitHubTelemetry) -> dict[str, str]:
+def render_all_project_cards(
+    mode: str,
+    weather: WeatherTelemetry,
+    top_peak: TopPeakTelemetry,
+    gh: GitHubTelemetry,
+) -> dict[str, str]:
     icon_protocol = """
       <circle cx="8" cy="14" r="3"/>
       <circle cx="22" cy="7" r="3"/>
@@ -997,13 +1139,16 @@ def render_all_project_cards(mode: str, weather: WeatherTelemetry, gh: GitHubTel
         f"card-mardenuvens-{mode}.svg": render_project_card_svg(
             mode=mode,
             accent="accent_cyan",
-            badge=f"LIVE · MORRO DA IGREJA: {weather.verdict}",
+            badge=truncate(
+                f"LIVE · TOP BR: {top_peak.name.upper()} ({top_peak.state}) {int(round(top_peak.peak_score * 100))}%",
+                44,
+            ),
             title="mardenuvens (Céu de Nuvens)",
-            line1="Sea-of-clouds forecasting engine across 130+ Brazilian peaks",
-            line2="using Open-Meteo ECMWF vertical pressure & inversion scoring.",
-            chips=["TypeScript", "React", "Fastify", "Open-Meteo"],
+            line1="Live sea-of-clouds engine across 154+ Brazilian peaks + open",
+            line2="city search via Open-Meteo ECMWF vertical profile & inversion.",
+            chips=["TypeScript", "React", "Open-Meteo", "Pages"],
             icon_svg=icon_mountain,
-            right_metric="EXPLORE →",
+            right_metric="LIVE APP →",
         ),
         f"card-petfeeder-{mode}.svg": render_project_card_svg(
             mode=mode,
@@ -1121,11 +1266,15 @@ def main() -> int:
 
     token = resolve_github_token()
     weather = fetch_morro_da_igreja_weather(now_brt)
+    top_peak = fetch_brazil_top_peak(now_brt, weather)
     gh = fetch_github_telemetry(token)
 
     print(
         f"[info] Morro da Igreja ({weather.model}): {weather.temp_c}°C, RH {weather.rh_pct}%, "
         f"LowCloud {weather.low_cloud_pct}%, Wind {weather.wind_ms}m/s -> {weather.verdict} ({int(weather.peak_score*100)}%)"
+    )
+    print(
+        f"[info] Top BR peak (next 24h): {top_peak.name} ({top_peak.state}) -> {top_peak.verdict} ({int(round(top_peak.peak_score*100))}%)"
     )
     print(f"[info] GitHub ({UPSTREAM_REPO}): {gh.wuzapi_merged_count} merged PRs, {gh.wuzapi_open_count} open")
 
@@ -1135,7 +1284,7 @@ def main() -> int:
             f"hero-{mode}.svg": render_hero_svg(mode, now_brt, weather, gh),
             f"telemetry-{mode}.svg": render_telemetry_svg(mode, gh),
         }
-        files.update(render_all_project_cards(mode, weather, gh))
+        files.update(render_all_project_cards(mode, weather, top_peak, gh))
 
         for name, content in files.items():
             path = out_dir / name
