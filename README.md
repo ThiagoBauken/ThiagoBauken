@@ -84,10 +84,6 @@ Python / Node bots, scrapers and data pipelines for anything worth not doing by 
 > **[asternic/wuzapi](https://github.com/asternic/wuzapi)** — Go multi-device WhatsApp REST & JSON-RPC API built on `whatsmeow`.
 >
 > **10+ merged PRs** covering FFmpeg/media pipeline hardening, PostgreSQL compatibility, multi-tenant device/secret isolation, contact privacy (`-skipcontacts`), data-race fixes, and live session lifecycle stability.
->
-> **[tulir/whatsmeow](https://github.com/tulir/whatsmeow)** — Go library for the WhatsApp Web multidevice protocol.
->
-> Contributing reliability, concurrency, retry-store, and SQL store fixes upstream.
 
 <br />
 
