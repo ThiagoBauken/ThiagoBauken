@@ -246,6 +246,7 @@ class WeatherTelemetry:
     low_cloud_pct: int
     wind_ms: float
     cloud_base_m: int
+    sunrise_brt: str
     current_score: float
     peak_score: float
     verdict: str
@@ -275,6 +276,7 @@ def fetch_morro_da_igreja_weather(now_brt: datetime) -> WeatherTelemetry:
                 "latitude": MOUNTAIN["lat"],
                 "longitude": MOUNTAIN["lon"],
                 "hourly": ",".join(hourly_vars),
+                "daily": "sunrise",
                 "timezone": "America/Sao_Paulo",
                 "forecast_days": 2,
                 "wind_speed_unit": "ms",
@@ -298,6 +300,7 @@ def fetch_morro_da_igreja_weather(now_brt: datetime) -> WeatherTelemetry:
             low_cloud_pct=65,
             wind_ms=3.1,
             cloud_base_m=1150,
+            sunrise_brt="06:00",
             current_score=0.52,
             peak_score=0.52,
             verdict="SYNC",
@@ -384,6 +387,11 @@ def fetch_morro_da_igreja_weather(now_brt: datetime) -> WeatherTelemetry:
         p_hr = peak_24["time"][11:16]
         window_label = f"NEXT 24H PEAK {p_hr} BRT"
 
+    sunrise_brt = ""
+    daily_sr = (raw.get("daily") or {}).get("sunrise") or []
+    if daily_sr and isinstance(daily_sr[0], str) and "T" in daily_sr[0]:
+        sunrise_brt = daily_sr[0].split("T", 1)[1][:5]
+
     spark = [item["score"] for item in next_24[:24]]
     return WeatherTelemetry(
         ok=True,
@@ -393,6 +401,7 @@ def fetch_morro_da_igreja_weather(now_brt: datetime) -> WeatherTelemetry:
         low_cloud_pct=int(round(cur["cloud_low"])),
         wind_ms=round(cur["wind"], 1),
         cloud_base_m=int(round(cur["cloud_base_m"])),
+        sunrise_brt=sunrise_brt,
         current_score=cur["score"],
         peak_score=peak_24["score"],
         verdict=classify_verdict(peak_24["score"]),
@@ -993,7 +1002,7 @@ def render_hero_svg(
     <polyline points="{spark_polyline}" fill="none" stroke="{t['accent_cyan']}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
     <circle cx="{peak_px:.1f}" cy="{peak_py:.1f}" r="2.6" fill="{v_fg}"/>
     <text x="526" y="142" class="mono" font-size="8.5" fill="{t['text_muted']}">{esc(weather.window_label)}</text>
-    <text x="852" y="142" class="mono" font-size="8.5" fill="{t['text_muted']}" text-anchor="end">{esc(weather.model)} · BASE ~{weather.cloud_base_m}m</text>
+    <text x="852" y="142" class="mono" font-size="8.5" fill="{t['text_muted']}" text-anchor="end">{esc(f"SUN {weather.sunrise_brt} · " if weather.sunrise_brt else "")}{esc(weather.model)} · BASE ~{weather.cloud_base_m}m</text>
 
     <!-- MODULE 2: OPEN-SOURCE CONTRIBUTION COUNTER (asternic/wuzapi) -->
     <rect x="514" y="159" width="350" height="64" rx="10" fill="{t['panel_alt']}" stroke="{t['border_soft']}"/>
@@ -1153,10 +1162,10 @@ def render_all_project_cards(
         f"card-petfeeder-{mode}.svg": render_project_card_svg(
             mode=mode,
             accent="accent_emerald",
-            badge="EMBEDDED IOT · MULTI-TENANT SAAS",
+            badge="EMBEDDED IOT · ESP32 + MULTI-TENANT SAAS",
             title="petfeeder",
-            line1="Automatic IoT pet feeder platform — custom ESP32 C++ firmware",
-            line2="with hardware failsafes, device auth, dashboard & SaaS backend.",
+            line1="Automatic IoT pet feeder — ESP32 C++ motor turn calibration,",
+            line2="anti-jam reverse, HC-SR04 tank telemetry & SaaS dashboard.",
             chips=["C++", "ESP32", "IoT", "Full-Stack"],
             icon_svg=icon_esp32,
             right_metric="OPEN REPO →",
