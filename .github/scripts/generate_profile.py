@@ -235,6 +235,7 @@ class TopPeakTelemetry:
     state: str
     peak_score: float
     verdict: str
+    peak_hour: str = ""
 
 
 @dataclass
@@ -510,12 +511,15 @@ def fetch_brazil_top_peak(now_brt: datetime, fallback: WeatherTelemetry) -> TopP
                 cur_idx = i
                 break
         next_24 = scored[cur_idx : cur_idx + 24] or [scored[cur_idx]]
-        peak_score = max(item["score"] for item in next_24)
+        best_item = max(next_24, key=lambda item: item["score"])
+        peak_score = best_item["score"]
+        peak_hour = best_item["time"][11:16] if len(best_item["time"]) >= 16 else ""
         cand = TopPeakTelemetry(
             name=str(peak["name"]),
             state=str(peak["state"]),
             peak_score=peak_score,
             verdict=classify_verdict(peak_score),
+            peak_hour=peak_hour,
         )
         if best is None or cand.peak_score > best.peak_score:
             best = cand
@@ -1149,7 +1153,8 @@ def render_all_project_cards(
             mode=mode,
             accent="accent_cyan",
             badge=truncate(
-                f"LIVE · TOP BR: {top_peak.name.upper()} ({top_peak.state}) {int(round(top_peak.peak_score * 100))}%",
+                f"LIVE · {top_peak.name.upper()} ({top_peak.state}) {int(round(top_peak.peak_score * 100))}%"
+                + (f" · {top_peak.peak_hour} BRT" if top_peak.peak_hour else ""),
                 44,
             ),
             title="mardenuvens (Céu de Nuvens)",

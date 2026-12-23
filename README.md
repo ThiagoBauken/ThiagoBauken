@@ -1,9 +1,11 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThiagoBauken/ThiagoBauken/output/hero-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ThiagoBauken/ThiagoBauken/output/hero-light.svg" />
-    <img src="https://raw.githubusercontent.com/ThiagoBauken/ThiagoBauken/output/hero-dark.svg" width="100%" alt="Thiago Bauken — Field Station Serra &amp; RF HUD" />
-  </picture>
+  <a href="https://thiagobauken.github.io/mardenuvens/#/m/morro-da-igreja">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThiagoBauken/ThiagoBauken/output/hero-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ThiagoBauken/ThiagoBauken/output/hero-light.svg" />
+      <img src="https://raw.githubusercontent.com/ThiagoBauken/ThiagoBauken/output/hero-dark.svg" width="100%" alt="Thiago Bauken — Field Station Serra &amp; RF HUD (clique para abrir Morro da Igreja ao vivo)" />
+    </picture>
+  </a>
 </p>
 
 <p align="center">
