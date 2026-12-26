@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="218" viewBox="0 0 880 218" role="img" aria-label="Open Source PR Ledger &amp; Engineering Stack">
+  <style><![CDATA[
+    .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+  ]]></style>
+
+  <!-- Outer Shell -->
+  <rect x="0.5" y="0.5" width="879" height="217" rx="14" fill="#f6f8fa" stroke="#d0d7de"/>
+
+  <!-- Left Header: Live Merged PR Ledger -->
+  <text x="18" y="27" class="mono" font-size="10" font-weight="700" fill="#7c3aed" letter-spacing="0.9">OPEN-SOURCE DISPATCH // asternic/wuzapi</text>
+  <text x="524" y="27" class="mono" font-size="9.8" font-weight="700" fill="#059669" text-anchor="end">34 MERGED</text>
+  <line x1="18" y1="37" x2="526" y2="37" stroke="#dfe5ec" stroke-width="1"/>
+
+  <rect x="16" y="50" width="510" height="25" rx="6" fill="#eef3f8"/>
+    <circle cx="28" cy="62.5" r="3.4" fill="#7c3aed"/>
+    <text x="39" y="66" class="mono" font-size="10.2" font-weight="700" fill="#7c3aed">#478</text>
+    <text x="80" y="66" class="mono" font-size="10.2" fill="#1f2328">docs(openapi): document community, newsletter, and g…</text>
+    <text x="518" y="66" class="mono" font-size="9.5" fill="#657485" text-anchor="end">Dec 22</text>
+    <circle cx="28" cy="92.5" r="3.4" fill="#7c3aed"/>
+    <text x="39" y="96" class="mono" font-size="10.2" font-weight="700" fill="#7c3aed">#477</text>
+    <text x="80" y="96" class="mono" font-size="10.2" fill="#1f2328">fix: harden community/newsletter validation, GroupSt…</text>
+    <text x="518" y="96" class="mono" font-size="9.5" fill="#657485" text-anchor="end">Dec 22</text><rect x="16" y="110" width="510" height="25" rx="6" fill="#eef3f8"/>
+    <circle cx="28" cy="122.5" r="3.4" fill="#7c3aed"/>
+    <text x="39" y="126" class="mono" font-size="10.2" font-weight="700" fill="#7c3aed">#476</text>
+    <text x="80" y="126" class="mono" font-size="10.2" fill="#1f2328">fix: S3 cleanup on user deletion, GetUser parsing, c…</text>
+    <text x="518" y="126" class="mono" font-size="9.5" fill="#657485" text-anchor="end">Dec 22</text>
+    <circle cx="28" cy="152.5" r="3.4" fill="#7c3aed"/>
+    <text x="39" y="156" class="mono" font-size="10.2" font-weight="700" fill="#7c3aed">#465</text>
+    <text x="80" y="156" class="mono" font-size="10.2" fill="#1f2328">fix: format legacy SQLite users.db read-only URI wit…</text>
+    <text x="518" y="156" class="mono" font-size="9.5" fill="#657485" text-anchor="end">Dec 22</text><rect x="16" y="170" width="510" height="25" rx="6" fill="#eef3f8"/>
+    <circle cx="28" cy="182.5" r="3.4" fill="#7c3aed"/>
+    <text x="39" y="186" class="mono" font-size="10.2" font-weight="700" fill="#7c3aed">#475</text>
+    <text x="80" y="186" class="mono" font-size="10.2" fill="#1f2328">fix: enable SQLite _txlock=immediate, graceful resou…</text>
+    <text x="518" y="186" class="mono" font-size="9.5" fill="#657485" text-anchor="end">Dec 22</text>
+
+  <!-- Center Divider -->
+  <line x1="540" y1="16" x2="540" y2="202" stroke="#d0d7de" stroke-width="1"/>
+
+  <!-- Right Header: Engineering Stack -->
+  <text x="556" y="27" class="mono" font-size="10" font-weight="700" fill="#0284c7" letter-spacing="0.9">STACK // PRODUCTION &amp; HARDWARE</text>
+  <line x1="556" y1="37" x2="862" y2="37" stroke="#dfe5ec" stroke-width="1"/>
+
+  <text x="556" y="58" class="mono" font-size="9.2" font-weight="700" fill="#0284c7" letter-spacing="0.5">SYSTEMS</text>
+    <rect x="772" y="56" width="90" height="5" rx="2.5" fill="#dfe7f0"/>
+    <rect x="772" y="56" width="84.6" height="5" rx="2.5" fill="#0284c7"/>
+    <text x="556" y="71" class="sans" font-size="10.8" fill="#4c5968">Go · Concurrency · REST / JSON-RPC</text><text x="556" y="88" class="mono" font-size="9.2" font-weight="700" fill="#059669" letter-spacing="0.5">WEB / SAAS</text>
+    <rect x="772" y="86" width="90" height="5" rx="2.5" fill="#dfe7f0"/>
+    <rect x="772" y="86" width="86.4" height="5" rx="2.5" fill="#059669"/>
+    <text x="556" y="101" class="sans" font-size="10.8" fill="#4c5968">TypeScript · React · Node · Fastify</text><text x="556" y="118" class="mono" font-size="9.2" font-weight="700" fill="#7c3aed" letter-spacing="0.5">DATA</text>
+    <rect x="772" y="116" width="90" height="5" rx="2.5" fill="#dfe7f0"/>
+    <rect x="772" y="116" width="81.0" height="5" rx="2.5" fill="#7c3aed"/>
+    <text x="556" y="131" class="sans" font-size="10.8" fill="#4c5968">PostgreSQL · SQLite · Drizzle · Redis</text><text x="556" y="148" class="mono" font-size="9.2" font-weight="700" fill="#d97706" letter-spacing="0.5">EMBEDDED</text>
+    <rect x="772" y="146" width="90" height="5" rx="2.5" fill="#dfe7f0"/>
+    <rect x="772" y="146" width="77.4" height="5" rx="2.5" fill="#d97706"/>
+    <text x="556" y="161" class="sans" font-size="10.8" fill="#4c5968">ESP32 (C++) · Sub-GHz · NRF24 · IoT</text><text x="556" y="178" class="mono" font-size="9.2" font-weight="700" fill="#e11d48" letter-spacing="0.5">AUTOMATION</text>
+    <rect x="772" y="176" width="90" height="5" rx="2.5" fill="#dfe7f0"/>
+    <rect x="772" y="176" width="82.8" height="5" rx="2.5" fill="#e11d48"/>
+    <text x="556" y="191" class="sans" font-size="10.8" fill="#4c5968">Python · Docker · Linux · CI / Actions</text>
+</svg>

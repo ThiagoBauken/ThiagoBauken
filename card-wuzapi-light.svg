@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="146" viewBox="0 0 432 146" role="img" aria-label="asternic/wuzapi">
+  <style><![CDATA[
+    .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+  ]]></style>
+
+  <!-- Card Shell -->
+  <rect x="0.5" y="0.5" width="431" height="145" rx="13" fill="#f6f8fa" stroke="#d0d7de"/>
+  <!-- Top Accent Hairline -->
+  <rect x="18" y="1" width="76" height="2.6" rx="1.3" fill="#7c3aed"/>
+
+  <!-- Category Badge -->
+  <text x="18" y="25" class="mono" font-size="9.2" font-weight="700" fill="#7c3aed" letter-spacing="0.8">OPEN SOURCE · 34 MERGED PRs</text>
+
+  <!-- Top-Right Vector Micro-Icon -->
+  <g transform="translate(384, 14)" stroke="#7c3aed" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+    
+      <circle cx="8" cy="14" r="3"/>
+      <circle cx="22" cy="7" r="3"/>
+      <circle cx="22" cy="21" r="3"/>
+      <line x1="10.8" y1="12.6" x2="19.2" y2="8.4"/>
+      <line x1="10.8" y1="15.4" x2="19.2" y2="19.6"/>
+  </g>
+
+  <!-- Project Title -->
+  <text x="18" y="51" class="sans" font-size="16.5" font-weight="800" fill="#1f2328" letter-spacing="-0.2">asternic/wuzapi</text>
+
+  <!-- 2-Line Description -->
+  <text x="18" y="74" class="sans" font-size="11.8" fill="#4c5968">Multi-device WhatsApp REST &amp; JSON-RPC API in Go.</text>
+  <text x="18" y="92" class="sans" font-size="11.8" fill="#4c5968">Hardening Postgres, FFmpeg, races, privacy &amp; multi-tenant safety.</text>
+
+  <!-- Tech Chips & Right Metric -->
+  <rect x="18" y="110" width="44" height="20" rx="6" fill="#eaf1f8" stroke="#ccd8e4"/><text x="40.0" y="123.5" class="mono" font-size="9.5" font-weight="600" fill="#4c5968" text-anchor="middle">Go</text><rect x="69" y="110" width="84" height="20" rx="6" fill="#eaf1f8" stroke="#ccd8e4"/><text x="111.0" y="123.5" class="mono" font-size="9.5" font-weight="600" fill="#4c5968" text-anchor="middle">PostgreSQL</text><rect x="160" y="110" width="70" height="20" rx="6" fill="#eaf1f8" stroke="#ccd8e4"/><text x="195.2" y="123.5" class="mono" font-size="9.5" font-weight="600" fill="#4c5968" text-anchor="middle">Security</text><rect x="237" y="110" width="91" height="20" rx="6" fill="#eaf1f8" stroke="#ccd8e4"/><text x="282.8" y="123.5" class="mono" font-size="9.5" font-weight="600" fill="#4c5968" text-anchor="middle">Concurrency</text>
+  <text x="414" y="123.5" class="mono" font-size="9.5" font-weight="700" fill="#7c3aed" text-anchor="end">VIEW PRs →</text>
+</svg>

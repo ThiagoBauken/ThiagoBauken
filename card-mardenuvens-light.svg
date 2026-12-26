@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="146" viewBox="0 0 432 146" role="img" aria-label="mardenuvens (Céu de Nuvens)">
+  <style><![CDATA[
+    .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+  ]]></style>
+
+  <!-- Card Shell -->
+  <rect x="0.5" y="0.5" width="431" height="145" rx="13" fill="#f6f8fa" stroke="#d0d7de"/>
+  <!-- Top Accent Hairline -->
+  <rect x="18" y="1" width="76" height="2.6" rx="1.3" fill="#0284c7"/>
+
+  <!-- Category Badge -->
+  <text x="18" y="25" class="mono" font-size="9.2" font-weight="700" fill="#0284c7" letter-spacing="0.8">LIVE · MORRO DA IGREJA (SC) 85% · 06:00 BRT</text>
+
+  <!-- Top-Right Vector Micro-Icon -->
+  <g transform="translate(384, 14)" stroke="#0284c7" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+    
+      <path d="M2 22 L11 8 L17 16 L21 11 L28 22 Z"/>
+      <path d="M4 25 Q10 22 15 24 Q21 21 27 25"/>
+  </g>
+
+  <!-- Project Title -->
+  <text x="18" y="51" class="sans" font-size="16.5" font-weight="800" fill="#1f2328" letter-spacing="-0.2">mardenuvens (Céu de Nuvens)</text>
+
+  <!-- 2-Line Description -->
+  <text x="18" y="74" class="sans" font-size="11.8" fill="#4c5968">Live sea-of-clouds engine across 154+ Brazilian peaks + open</text>
+  <text x="18" y="92" class="sans" font-size="11.8" fill="#4c5968">city search via Open-Meteo ECMWF vertical profile &amp; inversion.</text>
+
+  <!-- Tech Chips & Right Metric -->
+  <rect x="18" y="110" width="84" height="20" rx="6" fill="#eaf1f8" stroke="#ccd8e4"/><text x="60.0" y="123.5" class="mono" font-size="9.5" font-weight="600" fill="#4c5968" text-anchor="middle">TypeScript</text><rect x="109" y="110" width="50" height="20" rx="6" fill="#eaf1f8" stroke="#ccd8e4"/><text x="134.0" y="123.5" class="mono" font-size="9.5" font-weight="600" fill="#4c5968" text-anchor="middle">React</text><rect x="166" y="110" width="84" height="20" rx="6" fill="#eaf1f8" stroke="#ccd8e4"/><text x="208.0" y="123.5" class="mono" font-size="9.5" font-weight="600" fill="#4c5968" text-anchor="middle">Open-Meteo</text><rect x="257" y="110" width="50" height="20" rx="6" fill="#eaf1f8" stroke="#ccd8e4"/><text x="282.0" y="123.5" class="mono" font-size="9.5" font-weight="600" fill="#4c5968" text-anchor="middle">Pages</text>
+  <text x="414" y="123.5" class="mono" font-size="9.5" font-weight="700" fill="#0284c7" text-anchor="end">LIVE APP →</text>
+</svg>
